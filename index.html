@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="ur-Latn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff5f7" />
+    <meta
+      name="description"
+      content="AI Sathi — Pakistani students ke liye Roman Urdu study helper."
+    />
+    <meta property="og:title" content="AI Sathi — Study Best Friend" />
+    <meta
+      property="og:description"
+      content="Apki Study Best Friend - Pakistan ke students ke liye"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <title>AI Sathi — Study Best Friend</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        color: #38252b;
+        background: #fff6f8;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        --pink: #ff4d6d;
+        --pink-dark: #e73759;
+        --pink-soft: #fff0f3;
+        --ink: #38252b;
+        --muted: #8b777d;
+        --line: #f2e3e7;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-width: 320px;
+        min-height: 100%;
+        background: #fff6f8;
+      }
+
+      body {
+        position: relative;
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        overflow-x: hidden;
+        background:
+          radial-gradient(ellipse at 12% 14%, #ffe1e8 0, transparent 26rem),
+          radial-gradient(ellipse at 90% 86%, #ffe8ed 0, transparent 28rem),
+          #fff6f8;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .page-shell {
+        display: flex;
+        min-height: 100vh;
+        min-height: 100svh;
+        align-items: center;
+        justify-content: center;
+        padding: 42px 20px;
+      }
+
+      .app-card {
+        width: min(100%, 790px);
+        padding: 34px 38px 25px;
+        border: 1px solid #f4e3e7;
+        border-radius: 30px;
+        background: rgba(255, 255, 255, 0.96);
+        box-shadow:
+          0 30px 80px rgba(106, 45, 62, 0.09),
+          0 4px 14px rgba(106, 45, 62, 0.04);
+      }
+
+      .brand-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 58px;
+        height: 58px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        border-radius: 19px;
+        background: linear-gradient(145deg, #ff6a84, #ff4d6d 70%);
+        box-shadow: 0 10px 24px rgba(255, 77, 109, 0.26);
+        font-size: 30px;
+        transform: rotate(-4deg);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: 17px;
+        color: #d94360;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before,
+      .eyebrow::after {
+        width: 18px;
+        height: 1px;
+        background: #f6b6c3;
+        content: "";
+      }
+
+      h1 {
+        margin: 7px 0 0;
+        color: var(--ink);
+        font-size: clamp(29px, 5vw, 37px);
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        line-height: 1.15;
+      }
+
+      .tagline {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .quick-section {
+        margin-top: 27px;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0 1px 11px;
+      }
+
+      .section-heading h2,
+      .chat-title-row h2 {
+        margin: 0;
+        color: #665158;
+        font-size: 12px;
+        font-weight: 750;
+        letter-spacing: 0.015em;
+      }
+
+      .section-heading span {
+        color: #a38e94;
+        font-size: 11px;
+      }
+
+      .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      .quick-button {
+        display: flex;
+        min-width: 0;
+        min-height: 68px;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 10px 9px;
+        border: 1px solid #f1e4e7;
+        border-radius: 15px;
+        background: #fff;
+        color: #665158;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 700;
+        transition:
+          border-color 150ms ease,
+          background 150ms ease,
+          box-shadow 150ms ease,
+          transform 150ms ease;
+      }
+
+      .quick-button:hover {
+        transform: translateY(-2px);
+        border-color: #ffb9c5;
+        background: #fff8f9;
+        box-shadow: 0 7px 18px rgba(213, 78, 105, 0.08);
+      }
+
+      .quick-button:focus-visible,
+      .send-button:focus-visible,
+      .message-input:focus-visible,
+      .poe-link:focus-visible {
+        outline: 3px solid rgba(255, 77, 109, 0.32);
+        outline-offset: 3px;
+      }
+
+      .quick-emoji {
+        flex: 0 0 auto;
+        font-size: 17px;
+      }
+
+      .chat-card {
+        margin-top: 20px;
+        padding: 17px;
+        border: 1px solid #f1e6e9;
+        border-radius: 21px;
+        background: #fffafb;
+      }
+
+      .chat-title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .chat-title-row h2 {
+        color: #49363c;
+        font-size: 14px;
+      }
+
+      .online-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #668770;
+        font-size: 10px;
+        font-weight: 650;
+      }
+
+      .online-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #69b27b;
+        box-shadow: 0 0 0 3px #e8f5eb;
+      }
+
+      .chat-hint {
+        margin: 5px 0 13px;
+        color: #9c898f;
+        font-size: 11px;
+      }
+
+      .chat-log {
+        display: flex;
+        min-height: 214px;
+        max-height: 310px;
+        flex-direction: column;
+        gap: 14px;
+        overflow: auto;
+        padding: 16px 13px;
+        border: 1px solid #f5ebed;
+        border-radius: 15px;
+        background:
+          radial-gradient(ellipse at 100% 0, #fff5f7 0, transparent 45%),
+          #fff;
+        scroll-behavior: smooth;
+        scrollbar-color: #f2b8c3 transparent;
+        scrollbar-width: thin;
+      }
+
+      .message {
+        display: flex;
+        max-width: 90%;
+        align-items: flex-start;
+        gap: 9px;
+      }
+
+      .message-user {
+        align-self: flex-end;
+        flex-direction: row-reverse;
+      }
+
+      .message-avatar {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        flex: 0 0 auto;
+        place-items: center;
+        border-radius: 11px;
+        background: #ffedf1;
+        font-size: 15px;
+      }
+
+      .message-user .message-avatar {
+        background: #f3eef0;
+        font-size: 13px;
+      }
+
+      .message-content {
+        min-width: 0;
+      }
+
+      .message-author {
+        display: block;
+        margin: 0 0 4px 1px;
+        color: #8f6f78;
+        font-size: 10px;
+        font-weight: 750;
+      }
+
+      .message-user .message-author {
+        text-align: right;
+      }
+
+      .message-bubble {
+        margin: 0;
+        padding: 10px 12px;
+        border: 1px solid #f1e9eb;
+        border-radius: 4px 14px 14px 14px;
+        background: #fff;
+        color: #58464c;
+        font-size: 12px;
+        line-height: 1.65;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+      }
+
+      .message-user .message-bubble {
+        border-color: #ff6d86;
+        border-radius: 14px 4px 14px 14px;
+        background: var(--pink);
+        color: #fff;
+      }
+
+      .composer {
+        display: flex;
+        gap: 9px;
+        margin-top: 12px;
+      }
+
+      .message-input {
+        width: 100%;
+        min-width: 0;
+        height: 47px;
+        padding: 0 15px;
+        border: 1px solid #eee1e4;
+        border-radius: 14px;
+        background: #fff;
+        color: var(--ink);
+        font-size: 13px;
+        transition:
+          border-color 150ms ease,
+          box-shadow 150ms ease;
+      }
+
+      .message-input::placeholder {
+        color: #b19da3;
+      }
+
+      .message-input:focus {
+        border-color: #ff9aab;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.1);
+      }
+
+      .send-button {
+        display: inline-flex;
+        min-width: 94px;
+        height: 47px;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 0 16px;
+        border: 0;
+        border-radius: 14px;
+        background: var(--pink);
+        box-shadow: 0 7px 15px rgba(255, 77, 109, 0.19);
+        color: white;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 750;
+        transition:
+          background 150ms ease,
+          transform 150ms ease,
+          box-shadow 150ms ease;
+      }
+
+      .send-button:hover:not(:disabled) {
+        transform: translateY(-1px);
+        background: var(--pink-dark);
+        box-shadow: 0 9px 18px rgba(255, 77, 109, 0.24);
+      }
+
+      .send-button:disabled {
+        box-shadow: none;
+        cursor: not-allowed;
+        opacity: 0.54;
+      }
+
+      .send-icon {
+        font-size: 15px;
+        line-height: 1;
+      }
+
+      .input-note {
+        margin: 8px 2px 0;
+        color: #a38f95;
+        font-size: 10px;
+      }
+
+      .bottom-area {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        padding-top: 19px;
+      }
+
+      .poe-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border: 1px solid #ffd1d9;
+        border-radius: 999px;
+        background: #fff5f7;
+        color: #d83b5a;
+        font-size: 12px;
+        font-weight: 750;
+        text-decoration: none;
+        transition:
+          background 150ms ease,
+          border-color 150ms ease,
+          transform 150ms ease;
+      }
+
+      .poe-link:hover {
+        transform: translateY(-1px);
+        border-color: #ff9eae;
+        background: #ffeef2;
+      }
+
+      .poe-arrow {
+        font-size: 14px;
+      }
+
+      footer {
+        color: #a28f95;
+        font-size: 10px;
+        line-height: 1.5;
+        text-align: center;
+      }
+
+      @media (max-width: 620px) {
+        .page-shell {
+          align-items: flex-start;
+          padding: 16px 12px;
+        }
+
+        .app-card {
+          padding: 24px 17px 19px;
+          border-radius: 23px;
+        }
+
+        .brand-mark {
+          width: 52px;
+          height: 52px;
+          border-radius: 17px;
+          font-size: 27px;
+        }
+
+        .quick-section {
+          margin-top: 22px;
+        }
+
+        .quick-actions {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+        }
+
+        .quick-button {
+          min-height: 57px;
+          justify-content: flex-start;
+          padding: 9px 12px;
+        }
+
+        .chat-card {
+          margin-top: 15px;
+          padding: 12px;
+          border-radius: 18px;
+        }
+
+        .chat-log {
+          min-height: 220px;
+          max-height: 38vh;
+          padding: 13px 10px;
+        }
+
+        .message {
+          max-width: 97%;
+        }
+
+        .composer {
+          gap: 7px;
+        }
+
+        .message-input {
+          padding: 0 11px;
+          font-size: 12px;
+        }
+
+        .send-button {
+          min-width: 82px;
+          padding: 0 12px;
+        }
+
+        .bottom-area {
+          gap: 12px;
+          padding-top: 16px;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .section-heading span {
+          display: none;
+        }
+
+        .send-button {
+          min-width: 73px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <main class="app-card" aria-labelledby="page-title">
+        <header class="brand-header">
+          <div class="brand-mark" aria-hidden="true">🤖</div>
+          <div class="eyebrow">Aap ka study buddy</div>
+          <h1 id="page-title">AI Sathi</h1>
+          <p class="tagline">Apki Study Best Friend - Pakistan ke students ke liye</p>
+        </header>
+
+        <section class="quick-section" aria-labelledby="quick-title">
+          <div class="section-heading">
+            <h2 id="quick-title">Aaj kis cheez mein madad chahiye?</h2>
+            <span>Shuru karne ke liye tap karein</span>
+          </div>
+          <div class="quick-actions">
+            <button
+              class="quick-button"
+              type="button"
+              data-prompt="Mujhe study plan banane mein madad chahiye."
+            >
+              <span class="quick-emoji" aria-hidden="true">📚</span>
+              <span>Study Plan</span>
+            </button>
+            <button
+              class="quick-button"
+              type="button"
+              data-prompt="Mujhe summary banane ke tips batao."
+            >
+              <span class="quick-emoji" aria-hidden="true">📝</span>
+              <span>Summary</span>
+            </button>
+            <button
+              class="quick-button"
+              type="button"
+              data-prompt="Mujhe motivation chahiye."
+            >
+              <span class="quick-emoji" aria-hidden="true">💪</span>
+              <span>Motivation</span>
+            </button>
+            <button
+              class="quick-button"
+              type="button"
+              data-prompt="Mere liye to-do list banao."
+            >
+              <span class="quick-emoji" aria-hidden="true">✅</span>
+              <span>To-Do List</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="chat-card" aria-labelledby="chat-title">
+          <div class="chat-title-row">
+            <h2 id="chat-title">Aap ki guftagu</h2>
+            <span class="online-status"><span class="online-dot"></span>Ready to help</span>
+          </div>
+          <p class="chat-hint">Roman Urdu mein apna sawal likhein — main yahin hoon.</p>
+
+          <div
+            class="chat-log"
+            id="chat-log"
+            role="log"
+            aria-label="Chat messages"
+            aria-live="polite"
+            aria-relevant="additions"
+          >
+            <article class="message message-ai">
+              <div class="message-avatar" aria-hidden="true">🤖</div>
+              <div class="message-content">
+                <span class="message-author">AI Sathi</span>
+                <p class="message-bubble">
+                  Assalam-o-Alaikum! 👋 Main AI Sathi hoon — aap ka friendly study buddy. Parhai ka plan, summary tips, ya thori si motivation chahiye? Bas neeche likhein, mil kar asaan karte hain! 🌸
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <form class="composer" id="chat-form">
+            <input
+              class="message-input"
+              id="message-input"
+              name="message"
+              type="text"
+              maxlength="500"
+              autocomplete="off"
+              aria-label="Aap ka message"
+              placeholder="Yahan apna sawal likhein..."
+            />
+            <button class="send-button" id="send-button" type="submit" disabled>
+              <span>Send</span>
+              <span class="send-icon" aria-hidden="true">➤</span>
+            </button>
+          </form>
+          <p class="input-note">Enter dabayein ya Send par click karein · 500 characters tak</p>
+        </section>
+
+        <div class="bottom-area">
+          <a
+            class="poe-link"
+            href="https://poe.com/Ai_sathi"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Poe Pe AI Sathi Se Baat Karo</span>
+            <span class="poe-arrow" aria-hidden="true">↗</span>
+          </a>
+          <footer>Made for Pak Angels Hackathon | Personal Productivity | Team AI Sathi</footer>
+        </div>
+      </main>
+    </div>
+
+    <noscript>
+      <p style="margin: 12px; text-align: center; color: #38252b">
+        Chat use karne ke liye apne browser mein JavaScript on karein.
+      </p>
+    </noscript>
+
+    <script>
+      (() => {
+        const form = document.getElementById("chat-form");
+        const input = document.getElementById("message-input");
+        const sendButton = document.getElementById("send-button");
+        const chatLog = document.getElementById("chat-log");
+
+        if (!(form instanceof HTMLFormElement)) return;
+        if (!(input instanceof HTMLInputElement)) return;
+        if (!(sendButton instanceof HTMLButtonElement)) return;
+        if (!(chatLog instanceof HTMLDivElement)) return;
+
+        const getReply = (message) => {
+          const text = message.toLowerCase().trim();
+
+          if (/\b(to-do|todo|to do|task|tasks)\b/.test(text)) {
+            return "Bilkul! ✅ Aaj ki simple to-do list:\n1. Sab se zaroori topic chunein.\n2. 25 minute focus se parhein.\n3. 5 minute ka break lein.\n4. Parha hua ek dafa revise karein.\n\nHar task ke baad tick lagana na bhoolna — chhoti progress bhi progress hai!";
+          }
+
+          if (/\b(summary|summarize|summarise|khulasa|short notes|notes)\b/.test(text)) {
+            return "Summary banane ka easy tareeqa 📝\n1. Paragraph ko pehle araam se parhein.\n2. Main idea aur 3–5 zaroori points likhein.\n3. Apne alfaaz use karein, poori lines copy na karein.\n4. Aakhir mein summary ko dobara parh kar check karein.\n\nTopic bhej dein to main usay chhote points mein samjhane mein madad karunga!";
+          }
+
+          if (/\b(motivation|motivate|himat|himmat|hosla|dil nahi|thak gaya|thak gayi|lazy|procrastinat)\b/.test(text)) {
+            return "Aap kar sakte hain! 💪 Har expert kabhi beginner tha. Bas 10 minute ke liye shuru karein — aksar sab se mushkil qadam pehla hota hai. Ek chhota goal chunein, phone side par rakhein, aur apni mehnat par fakhar karein. Aap ki koshish matter karti hai! 🌟";
+          }
+
+          if (/\b(study plan|study schedule|parhai ka plan|parhai ka schedule|parhai ka routine|timetable|study routine|schedule|parhai|padhai)\b/.test(text)) {
+            return "Chaliye ek simple study plan banate hain 📚\n1. Aaj ke 2–3 topics likh lein.\n2. Har topic ko 25 minute ke focus session mein parhein.\n3. Sessions ke darmiyan 5 minute break lein.\n4. Aakhir mein 10 minute revision karein.\n\nApna subject aur free time bata dein, main aap ke liye plan aur behtar set kar dunga!";
+          }
+
+          if (/^(hi|hello|hey|salam|salaam|assalam|assalamu|aoa)(\b|\s|$)/.test(text)) {
+            return "Wa-Alaikum-Assalam! 😊 Aap kaise hain? Aaj kis subject ya study task mein meri madad chahiye?";
+          }
+
+          if (/\b(thanks|thank you|thankyou|shukriya|jazakallah|jazak|meherbani)\b/.test(text)) {
+            return "Aap ka bohat shukriya! 😊 Jab bhi study help chahiye ho, AI Sathi yahin hai. Aap bohat achha kar rahe hain! 🌸";
+          }
+
+          return "Main aap ki study mein madad ke liye yahan hoon! 😊 Aap mujh se study plan, summary tips, motivation, ya to-do list ke baare mein pooch sakte hain. Apna subject ya sawal thora detail mein likhein, phir mil kar solve karte hain. 🌸";
+        };
+
+        const addMessage = (text, sender) => {
+          const message = document.createElement("article");
+          message.className = `message message-${sender}`;
+
+          const avatar = document.createElement("div");
+          avatar.className = "message-avatar";
+          avatar.setAttribute("aria-hidden", "true");
+          avatar.textContent = sender === "ai" ? "🤖" : "🙂";
+
+          const content = document.createElement("div");
+          content.className = "message-content";
+
+          const author = document.createElement("span");
+          author.className = "message-author";
+          author.textContent = sender === "ai" ? "AI Sathi" : "Aap";
+
+          const bubble = document.createElement("p");
+          bubble.className = "message-bubble";
+          bubble.textContent = text;
+
+          content.append(author, bubble);
+          message.append(avatar, content);
+          chatLog.append(message);
+          message.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        };
+
+        const updateSendButton = () => {
+          sendButton.disabled = input.value.trim().length === 0;
+        };
+
+        const sendMessage = (message) => {
+          const cleanMessage = message.trim();
+          if (!cleanMessage) return;
+          addMessage(cleanMessage, "user");
+          addMessage(getReply(cleanMessage), "ai");
+        };
+
+        input.addEventListener("input", updateSendButton);
+
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const message = input.value;
+          if (!message.trim()) return;
+          sendMessage(message);
+          input.value = "";
+          updateSendButton();
+          input.focus();
+        });
+
+        document.querySelectorAll(".quick-button").forEach((button) => {
+          button.addEventListener("click", () => {
+            const prompt = button.getAttribute("data-prompt");
+            if (prompt) sendMessage(prompt);
+          });
+        });
+
+        updateSendButton();
+      })();
+    </script>
+  </body>
+</html>
